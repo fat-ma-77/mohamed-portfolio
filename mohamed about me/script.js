@@ -176,6 +176,31 @@ const portfolioItems = [
         image: 'mohamed about me/intrepereneurship-12.jpg',
         title: 'Entrepreneurship Program',
         description: 'Program promotion design inspiring innovation and business development through creative visual storytelling.'
+    },
+    {
+        image: 'mohamed about me/m1.jpg',
+        title: 'Design Work 1',
+        description: 'Creative graphic design showcasing professional visual communication and strategic design thinking.'
+    },
+    {
+        image: 'mohamed about me/m2.jpg',
+        title: 'Design Work 2',
+        description: 'Innovative design project demonstrating creative problem-solving and visual storytelling expertise.'
+    },
+    {
+        image: 'mohamed about me/m3.jpg',
+        title: 'Design Work 3',
+        description: 'Professional design work featuring clean aesthetics and impactful visual communication.'
+    },
+    {
+        image: 'mohamed about me/m4.jpg',
+        title: 'Design Work 4',
+        description: 'Creative visual design project showcasing strategic thinking and professional design execution.'
+    },
+    {
+        image: 'mohamed about me/m5.jpg',
+        title: 'Design Work 5',
+        description: 'Innovative graphic design work demonstrating versatility and creative excellence in visual communication.'
     }
 ];
 
@@ -258,15 +283,18 @@ contactForm.addEventListener('submit', (e) => {
 
 // ==================== SCROLL ANIMATIONS ====================
 const observerOptions = {
-    threshold: 0.01,
-    rootMargin: '50px 0px 0px 0px'
+    threshold: 0.001,
+    rootMargin: '100px 0px 0px 0px'
 };
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+            // Use requestAnimationFrame for smoother animations
+            requestAnimationFrame(() => {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            });
             observer.unobserve(entry.target); // Stop observing once animated
         }
     });
@@ -274,15 +302,16 @@ const observer = new IntersectionObserver((entries) => {
 
 // Observe elements for scroll animations
 document.addEventListener('DOMContentLoaded', () => {
-    // Separate handling for portfolio items
+    // Separate handling for portfolio items - optimized for performance
     const portfolioItems = document.querySelectorAll('.portfolio-item');
     const otherElements = document.querySelectorAll('.skill-card, .contact-item');
     
-    // Portfolio items with faster, lighter animation
+    // Portfolio items with faster, instant-ready animation
     portfolioItems.forEach((el, index) => {
         el.style.opacity = '0';
-        el.style.transform = 'translateY(10px)';
-        el.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+        el.style.transform = 'translateY(5px)';
+        el.style.transition = 'opacity 0.15s ease-out, transform 0.15s ease-out';
+        el.style.willChange = 'opacity, transform';
         observer.observe(el);
     });
     
@@ -290,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
     otherElements.forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(20px)';
-        el.style.transition = 'all 0.4s ease';
+        el.style.transition = 'all 0.3s ease';
         observer.observe(el);
     });
 });
